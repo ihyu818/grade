@@ -458,6 +458,27 @@
       .overview-grid { grid-template-columns: 1fr; }
       .overview-grid .kpi-grid { order: -1; }
     }
+    .seat-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .seat-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid #fcd34d;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--warn-ink);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s ease;
+    }
+    .seat-btn:hover:not(:disabled) { background: #fef3c7; }
+    .seat-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -486,7 +507,15 @@
       <label for="previewClassSel">班級：</label>
       <select id="previewClassSel"></select>
       <label for="previewSeatSel">學生：</label>
-      <select id="previewSeatSel"></select>
+          <div class="seat-nav">
+            <button id="prevSeatBtn" type="button" class="seat-btn" aria-label="前一號" title="前一號（鍵盤 ←）">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <select id="previewSeatSel"></select>
+            <button id="nextSeatBtn" type="button" class="seat-btn" aria-label="下一號" title="下一號（鍵盤 →）">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
       <span id="adminStatus" class="admin-status"></span>
     </div>
   </div>
@@ -803,6 +832,58 @@
       $('userBar').classList.remove('hidden');
     }
 
+    let isSwitchingSeat = false;
+
+    function updateNavButtons() {
+      const seatSel = $('previewSeatSel');
+      const prevBtn = $('prevSeatBtn');
+      const nextBtn = $('nextSeatBtn');
+      if (!seatSel || !prevBtn || !nextBtn) return;
+      const idx = seatSel.selectedIndex;
+      const last = seatSel.options.length - 1;
+      prevBtn.disabled = isSwitchingSeat || idx <= 0;
+      nextBtn.disabled = isSwitchingSeat || idx < 0 || idx >= last;
+    }
+
+    function loadSelectedSeat() {
+      const clsSel = $('previewClassSel');
+      const seatSel = $('previewSeatSel');
+      if (isSwitchingSeat || !seatSel.value) return;
+      isSwitchingSeat = true;
+      updateNavButtons();
+      fetchGrades({
+        action: 'getGrades',
+        idToken: currentIdToken,
+        previewClass: clsSel.value,
+        previewSeat: Number(seatSel.value)
+      }, true).finally(() => {
+        isSwitchingSeat = false;
+        updateNavButtons();
+      });
+    }
+
+    function stepSeat(delta) {
+      if (isSwitchingSeat) return;
+      const seatSel = $('previewSeatSel');
+      const nextIdx = seatSel.selectedIndex + delta;
+      if (nextIdx < 0 || nextIdx >= seatSel.options.length) return;
+      seatSel.selectedIndex = nextIdx;
+      loadSelectedSeat();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.isComposing || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+      if ($('adminBar').classList.contains('hidden')) return;
+      if (!$('reportModal').classList.contains('hidden')) return;
+      const active = document.activeElement;
+      const tag = active?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (tag === 'SELECT' && active.id !== 'previewSeatSel') return;
+      e.preventDefault(); // 防止焦點停在學生選單時一次跳兩號
+      stepSeat(e.key === 'ArrowLeft' ? -1 : 1);
+    });
+
     function setupAdminBar(roster, currentStudent) {
       rosterByClass = {};
       roster.forEach(s => {
@@ -827,28 +908,17 @@
           `<option value="${s.seat}">${s.seat}號 ${esc(s.name)}</option>`
         ).join('');
         if (selectedSeat !== undefined) seatSel.value = String(selectedSeat);
+        updateNavButtons();
       };
       fillSeats(currentStudent.clsKey, currentStudent.seat);
 
       clsSel.onchange = () => {
         fillSeats(clsSel.value);
-        if (seatSel.value) {
-          fetchGrades({
-            action: 'getGrades',
-            idToken: currentIdToken,
-            previewClass: clsSel.value,
-            previewSeat: Number(seatSel.value)
-          }, true);
-        }
+        loadSelectedSeat();
       };
-      seatSel.onchange = () => {
-        fetchGrades({
-          action: 'getGrades',
-          idToken: currentIdToken,
-          previewClass: clsSel.value,
-          previewSeat: Number(seatSel.value)
-        }, true);
-      };
+      seatSel.onchange = loadSelectedSeat;
+      $('prevSeatBtn').onclick = () => stepSeat(-1);
+      $('nextSeatBtn').onclick = () => stepSeat(1);
       $('adminBar').classList.remove('hidden');
     }
 
