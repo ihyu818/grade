@@ -408,6 +408,56 @@
       .admin-status { margin-left: 0; width: 100%; }
       .band-cnt { width: 82px; }
     }
+    /* 並排總覽區：左組距 50% / 右分數卡片 50% */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    .band-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    .band-card .sec-head { margin-bottom: 10px; }
+    .band-card .sec-head h3 { font-size: 15px; }
+    .band-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .overview-grid .band-row { margin-bottom: 0; gap: 8px; font-size: 12px; }
+    .overview-grid .band-lbl { width: 46px; }
+    .overview-grid .band-track { height: 22px; }
+    .overview-grid .band-tag { right: 6px; font-size: 10px; padding: 1px 5px; }
+    .overview-grid .band-cnt { width: 80px; font-size: 11px; }
+
+    .overview-grid .kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto 1fr 1fr;
+      gap: 10px;
+    }
+    .overview-grid .kpi { padding: 12px 14px; }
+    .overview-grid .kpi-val { font-size: 23px; }
+    .overview-grid .kpi.primary {
+      grid-column: span 2;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 18px;
+    }
+    .overview-grid .kpi.primary .kpi-val { font-size: 28px; margin-top: 2px; }
+    .overview-grid .kpi.primary .kpi-sub { margin-top: 0; font-size: 12px; }
+
+    @media (max-width: 820px) {
+      .overview-grid { grid-template-columns: 1fr; }
+      .overview-grid .kpi-grid { order: -1; }
+    }
   </style>
 </head>
 <body>
@@ -476,45 +526,48 @@
       </div>
 
       <div id="examContent" class="stack">
-        <!-- 1. KPI 概覽 -->
-        <div class="kpi-grid">
-          <div class="kpi primary">
-            <span class="kpi-lbl">我的總分</span>
-            <div class="kpi-val"><span id="myTotal"></span> <small id="myTotalMax"></small></div>
-            <span id="myParts" class="kpi-sub"></span>
+        <!-- 1+2. 並排總覽：左組距、右分數卡片 -->
+        <div class="overview-grid">
+          <div class="card band-card">
+            <div class="sec-head">
+              <h3>全班總分組距分布</h3>
+              <div class="legend">
+                <span><i class="dot me"></i>您的區間</span>
+                <span><i class="dot other"></i>其他</span>
+              </div>
+            </div>
+            <div id="bandChart" class="band-list"></div>
           </div>
-          <div class="kpi">
-            <span class="kpi-lbl">全班平均</span>
-            <div id="statMean" class="kpi-val"></div>
-            <span id="statDiff" class="kpi-sub"></span>
-          </div>
-          <div class="kpi">
-            <span class="kpi-lbl">樣本標準差</span>
-            <div id="statStd" class="kpi-val"></div>
-            <span id="statCount" class="kpi-sub"></span>
-          </div>
-          <div class="kpi">
-            <span class="kpi-lbl">全班中位數</span>
-            <div id="statMedian" class="kpi-val"></div>
-            <span class="kpi-sub">PR50 參考基準</span>
-          </div>
-          <div class="kpi">
-            <span class="kpi-lbl">最高 / 最低</span>
-            <div class="kpi-val"><span id="statMax"></span> <small>/</small> <span id="statMin"></span></div>
-            <span id="statPartMeans" class="kpi-sub"></span>
-          </div>
-        </div>
 
-        <!-- 2. 全班分數組距分布 -->
-        <div class="card">
-          <div class="sec-head">
-            <h3>全班總分組距分布</h3>
-            <div class="legend">
-              <span><i class="dot me"></i>您所在的區間</span>
-              <span><i class="dot other"></i>其他區間</span>
+          <div class="kpi-grid">
+            <div class="kpi primary">
+              <div>
+                <span class="kpi-lbl">我的總分</span>
+                <div class="kpi-val"><span id="myTotal"></span> <small id="myTotalMax"></small></div>
+              </div>
+              <span id="myParts" class="kpi-sub"></span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-lbl">全班平均</span>
+              <div id="statMean" class="kpi-val"></div>
+              <span id="statDiff" class="kpi-sub"></span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-lbl">樣本標準差</span>
+              <div id="statStd" class="kpi-val"></div>
+              <span id="statCount" class="kpi-sub"></span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-lbl">全班中位數</span>
+              <div id="statMedian" class="kpi-val"></div>
+              <span class="kpi-sub">PR50 參考基準</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-lbl">最高 / 最低</span>
+              <div class="kpi-val"><span id="statMax"></span> <small>/</small> <span id="statMin"></span></div>
+              <span id="statPartMeans" class="kpi-sub"></span>
             </div>
           </div>
-          <div id="bandChart"></div>
         </div>
 
         <!-- 3. 逐題作答對照表 -->
@@ -811,7 +864,7 @@
       // 1. KPI
       $('myTotal').textContent = ex.myTotalScore;
       $('myTotalMax').textContent = `/ ${ex.totalMax}`;
-      $('myParts').textContent = `客觀 ${ex.myObjScore}/${ex.objMax} ｜ 非選 ${ex.nonMcq.myScore}/${ex.nonMcq.maxScore}`;
+      $('myParts').textContent = `選擇填充 ${ex.myObjScore}/${ex.objMax} ｜ 計算證明 ${ex.nonMcq.myScore}/${ex.nonMcq.maxScore}`;
 
       const st = ex.classStats;
       $('statMean').textContent = Number(st.mean).toFixed(2);
@@ -825,7 +878,7 @@
       $('statMedian').textContent = Number(st.median).toFixed(1);
       $('statMax').textContent = st.max;
       $('statMin').textContent = st.min;
-      $('statPartMeans').textContent = `客觀均 ${Number(st.objMean).toFixed(1)} ｜ 非選均 ${Number(st.lit2Mean).toFixed(1)}`;
+      $('statPartMeans').textContent = `選擇填充平均 ${Number(st.objMean).toFixed(1)} ｜ 計算證明平均 ${Number(st.lit2Mean).toFixed(1)}`;
 
       // 2. 組距分布
       const maxCnt = Math.max(...st.bands.map(b => b.count), 1);
