@@ -659,6 +659,18 @@
     const ALLOWED_HD = 'hchs.hc.edu.tw';
 
     let currentIdToken = '';
+    const TOKEN_KEY = 'hchs_grade_id_token';
+    function isTokenAlive(token) {
+      try {
+        const b64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        const padded = b64.padEnd(b64.length + (4 - b64.length % 4) % 4, '=');
+        const bytes = Uint8Array.from(atob(padded), c => c.charCodeAt(0));
+        const payload = JSON.parse(new TextDecoder().decode(bytes));
+        return payload.exp * 1000 > Date.now() + 30000; // 剩餘超過 30 秒才沿用
+      } catch (e) {
+        return false;
+      }
+    }
     let currentData = null;
     let preferredExamTitle = '';
     let activeReportTarget = null;
@@ -683,6 +695,7 @@
     }
 
     function resetToLogin(msg, isErr) {
+      sessionStorage.removeItem(TOKEN_KEY);
       currentIdToken = '';
       currentData = null;
       preferredExamTitle = '';
@@ -721,6 +734,15 @@
         });
       };
       bootGsi();
+      const saved = sessionStorage.getItem(TOKEN_KEY);
+      if (saved && isTokenAlive(saved)) {
+        currentIdToken = saved;
+        $('loginView').classList.add('hidden');
+        $('loadingView').classList.remove('hidden');
+        fetchGrades({ action: 'getGrades', idToken: saved }, false);
+      } else if (saved) {
+        sessionStorage.removeItem(TOKEN_KEY);
+      }
     });
 
     async function callGas(payload) {
@@ -734,6 +756,7 @@
 
     async function onGoogleCredential(response) {
       currentIdToken = response.credential;
+      sessionStorage.setItem(TOKEN_KEY, currentIdToken);
       $('loginView').classList.add('hidden');
       $('loadingView').classList.remove('hidden');
       await fetchGrades({ action: 'getGrades', idToken: currentIdToken }, false);
