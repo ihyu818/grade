@@ -479,10 +479,100 @@
     }
     .seat-btn:hover:not(:disabled) { background: #fef3c7; }
     .seat-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* 置頂雙層容器：深色頁首 + 合併控制列一起固定 */
+    .top-chrome {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    header {
+      position: static;
+      box-shadow: none;
+    }
+    .sub-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .sub-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    .sub-inner .admin-bar {
+      background: #fffbeb;
+      border: 1px solid var(--warn-bd);
+      border-radius: 8px;
+      padding: 4px 10px;
+      flex-shrink: 0;
+    }
+    .sub-inner .admin-inner {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      gap: 6px;
+      flex-wrap: nowrap;
+      font-size: 12px;
+    }
+    .sub-inner .admin-badge { font-size: 11px; padding: 2px 7px; }
+    .sub-inner .admin-bar select,
+    .exam-picker select {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 12px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .sub-inner .admin-bar select { border-color: #fcd34d; }
+    .sub-inner .seat-btn { width: 26px; height: 26px; }
+    .sub-inner .admin-status {
+      margin-left: 2px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .sub-inner .admin-status:empty { display: none; }
+
+    .exam-bar {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .exam-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .exam-picker label { font-weight: 700; white-space: nowrap; }
+    .exam-picker select { max-width: 230px; min-width: 0; }
+    .exam-bar .updated-at {
+      margin-left: auto;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .exam-bar .mobile-who { margin-bottom: 0; font-size: 12px; white-space: nowrap; }
+
+    @media (max-width: 960px) {
+      .sub-inner { flex-wrap: wrap; gap: 6px; padding: 6px 12px; }
+      .sub-inner .admin-bar { width: 100%; overflow-x: auto; }
+      .exam-bar { width: 100%; flex-wrap: wrap; gap: 6px; }
+      .exam-picker select { max-width: 190px; }
+      .exam-bar .updated-at { font-size: 10px; }
+    }
   </style>
 </head>
 <body>
 
+<div class="top-chrome">
   <!-- 頁首 -->
   <header>
     <div class="hdr-inner">
@@ -500,26 +590,40 @@
     </div>
   </header>
 
-  <!-- 老師預覽模式切換列（僅 ADMIN_EMAILS 可見） -->
-  <div id="adminBar" class="admin-bar hidden">
-    <div class="admin-inner">
-      <span class="admin-badge">老師預覽模式</span>
-      <label for="previewClassSel">班級：</label>
-      <select id="previewClassSel"></select>
-      <label for="previewSeatSel">學生：</label>
-          <div class="seat-nav">
-            <button id="prevSeatBtn" type="button" class="seat-btn" aria-label="前一號" title="前一號（鍵盤 ←）">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            <select id="previewSeatSel"></select>
-            <button id="nextSeatBtn" type="button" class="seat-btn" aria-label="下一號" title="下一號（鍵盤 →）">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
+    <!-- 合併置頂列：左邊老師預覽、右邊選擇測驗 -->
+    <div id="subBar" class="sub-bar hidden">
+      <div class="sub-inner">
+        <div id="adminBar" class="admin-bar hidden">
+          <div class="admin-inner">
+            <span class="admin-badge">老師預覽模式</span>
+            <label for="previewClassSel">班級：</label>
+            <select id="previewClassSel"></select>
+            <label for="previewSeatSel">學生：</label>
+            <div class="seat-nav">
+              <button id="prevSeatBtn" type="button" class="seat-btn" aria-label="前一號" title="前一號（鍵盤 ←）">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <select id="previewSeatSel"></select>
+              <button id="nextSeatBtn" type="button" class="seat-btn" aria-label="下一號" title="下一號（鍵盤 →）">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+            <span id="adminStatus" class="admin-status"></span>
           </div>
-      <span id="adminStatus" class="admin-status"></span>
+        </div>
+
+        <div class="exam-bar">
+          <span id="mobileWho" class="mobile-who"></span>
+          <div class="exam-picker">
+            <label for="examSelect">選擇測驗：</label>
+            <select id="examSelect"></select>
+          </div>
+          <div id="examUpdated" class="updated-at"></div>
+        </div>
+      </div>
     </div>
   </div>
-
+  
   <main>
     <!-- 登入頁 -->
     <section id="loginView" class="card login-card">
@@ -541,15 +645,6 @@
 
     <!-- 成績主畫面 -->
     <section id="dashboardView" class="stack hidden">
-      <div class="card toolbar">
-        <div>
-          <span id="mobileWho" class="mobile-who"></span>
-          <label for="examSelect" style="font-size:13px;font-weight:700;margin-right:6px;">選擇測驗：</label>
-          <select id="examSelect"></select>
-        </div>
-        <div id="examUpdated" class="updated-at"></div>
-      </div>
-
       <div id="noExamView" class="card hidden" style="text-align:center;color:#64748b;font-size:14px;padding:36px 20px;">
         目前尚無該班級可查詢的考卷資料。
       </div>
@@ -733,6 +828,7 @@
       }
       $('dashboardView').classList.add('hidden');
       $('adminBar').classList.add('hidden');
+      $('subBar').classList.add('hidden');
       $('userBar').classList.add('hidden');
       $('loadingView').classList.add('hidden');
       $('reportModal').classList.add('hidden');
@@ -792,7 +888,7 @@
     }
 
     async function fetchGrades(payload, isSwitch) {
-      if (isSwitch) $('adminStatus').textContent = '載入該生資料中…';
+      if (isSwitch) $('adminStatus').textContent = '載入中…';
       try {
         const data = await callGas(payload);
         $('loadingView').classList.add('hidden');
@@ -810,9 +906,10 @@
         renderShell(data);
         if (data.isAdmin && data.previewRoster) {
           setupAdminBar(data.previewRoster, data.student);
-          $('adminStatus').textContent = `目前預覽：${data.student.cls} ${data.student.seat}號 ${data.student.name}`;
+          $('adminStatus').textContent = ``;
         }
         renderExamList(data.exams || []);
+        $('subBar').classList.remove('hidden');
         $('dashboardView').classList.remove('hidden');
       } catch (e) {
         $('loadingView').classList.add('hidden');
