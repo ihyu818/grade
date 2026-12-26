@@ -1333,8 +1333,6 @@
 
       content.classList.toggle('single-col', blockList.length <= 1);
       content.innerHTML = blockList.join('');
-
-      content.innerHTML = blocks;
       content.onclick = e => {
         const btn = e.target.closest('[data-exam-id]');
         if (!btn) return;
