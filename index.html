@@ -568,6 +568,231 @@
       .exam-picker select { max-width: 190px; }
       .exam-bar .updated-at { font-size: 10px; }
     }
+    /* 置頂列微調：容納左側「← 返回總表」仍維持單行 */
+    .sub-inner { gap: 8px; }
+    .exam-picker select { max-width: 175px; }
+
+    .btn-back-sum {
+      flex-shrink: 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-back-sum:hover { background: #e2e8f0; border-color: #94a3b8; }
+
+    .sum-bar-tools {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .sum-bar-title { font-size: 12px; font-weight: 700; color: #334155; }
+    .btn-to-detail {
+      border: 1px solid #0d9488;
+      border-radius: 6px;
+      background: #f0fdfa;
+      color: #0f766e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .btn-to-detail:hover { background: #ccfbf1; }
+
+    /* 學期成績總表 */
+    .sum-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .sum-kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sum-kpi.primary {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+    }
+    .sum-kpi-lbl { font-size: 12px; color: #64748b; }
+    .sum-kpi.primary .sum-kpi-lbl { color: #94a3b8; }
+    .sum-kpi-val { font-size: 26px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .sum-kpi-val.warn { color: #dc2626; }
+    .sum-kpi-val.teal { color: #0f766e; }
+    .sum-kpi-sub { font-size: 11px; color: #64748b; }
+    .sum-kpi.primary .sum-kpi-sub { color: #cbd5e1; }
+
+    .sum-toolbar {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sum-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sum-filter-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      min-width: 40px;
+    }
+    .sum-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sum-chip {
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      background: #fff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sum-chip:hover { background: #f1f5f9; }
+    .sum-chip.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+    }
+
+    .sum-group-card { padding: 0; overflow: hidden; }
+    .sum-group-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+    .sum-group-hdr h3 { margin: 0; font-size: 15px; color: #0f172a; }
+    .sum-group-cnt { font-size: 12px; color: #64748b; }
+
+    .sum-table-wrap { overflow-x: auto; }
+    .sum-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .sum-table th {
+      text-align: left;
+      padding: 9px 14px;
+      font-size: 12px;
+      color: #64748b;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .sum-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    .sum-table tr:last-child td { border-bottom: none; }
+    .sum-table tr.is-missing { background: #fffafa; }
+    .sum-table th.col-score, .sum-table td.col-score,
+    .sum-table th.col-act, .sum-table td.col-act {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .sum-cat {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .sum-cat.cat-exam { background: #e0e7ff; color: #3730a3; }
+    .sum-cat.cat-quiz { background: #ccfbf1; color: #0f766e; }
+    .sum-cat.cat-fix  { background: #fef3c7; color: #92400e; }
+    .sum-cat.cat-hw   { background: #e0f2fe; color: #0369a1; }
+    .sum-cat.cat-etc  { background: #f1f5f9; color: #475569; }
+
+    .sum-val {
+      font-weight: 800;
+      font-size: 15px;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+    .sum-val.grade {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      font-size: 13px;
+    }
+    .sum-val.missing {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sum-score-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid #0d9488;
+      background: #f0fdfa;
+      color: #0f766e;
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .sum-score-link:hover { background: #ccfbf1; }
+    .sum-score-link .arrow { font-size: 11px; font-weight: 700; }
+
+    .sum-act-btn {
+      border: none;
+      background: transparent;
+      color: #0f766e;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    .sum-act-btn:hover { text-decoration: underline; }
+    .sum-no-link { color: #cbd5e1; font-size: 12px; }
+
+    .sum-empty {
+      padding: 36px 20px;
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .sum-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .sum-kpi { padding: 10px 10px; }
+      .sum-kpi-val { font-size: 20px; }
+      .sum-table th, .sum-table td { padding: 8px 10px; font-size: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -593,6 +818,7 @@
     <!-- 合併置頂列：左邊老師預覽、右邊選擇測驗 -->
     <div id="subBar" class="sub-bar hidden">
       <div class="sub-inner">
+        <button id="backToSummaryBtn" type="button" class="btn-back-sum hidden" title="返回成績總表">← 返回總表</button>
         <div id="adminBar" class="admin-bar hidden">
           <div class="admin-inner">
             <span class="admin-badge">老師預覽模式</span>
@@ -619,6 +845,10 @@
             <select id="examSelect"></select>
           </div>
           <div id="examUpdated" class="updated-at"></div>
+          <div id="summaryBarTools" class="sum-bar-tools hidden">
+            <span class="sum-bar-title">學期成績總表</span>
+            <button id="goDetailBtn" type="button" class="btn-to-detail hidden">考卷明細 →</button>
+          </div>
         </div>
       </div>
     </div>
@@ -644,6 +874,40 @@
     </section>
 
     <!-- 成績主畫面 -->
+    <!-- 學期成績總表畫面 -->
+    <section id="summaryView" class="stack hidden">
+      <div class="sum-kpis">
+        <div class="sum-kpi primary">
+          <span class="sum-kpi-lbl">已登錄項目</span>
+          <div id="sumTotalCnt" class="sum-kpi-val">0</div>
+          <span id="sumFileMeta" class="sum-kpi-sub"></span>
+        </div>
+        <div class="sum-kpi">
+          <span class="sum-kpi-lbl">缺交 / 未登記</span>
+          <div id="sumMissingCnt" class="sum-kpi-val">0</div>
+          <span class="sum-kpi-sub">目前篩選範圍</span>
+        </div>
+        <div class="sum-kpi">
+          <span class="sum-kpi-lbl">可查作答明細</span>
+          <div id="sumLinkedCnt" class="sum-kpi-val">0</div>
+          <span class="sum-kpi-sub">點擊分數即可查看</span>
+        </div>
+      </div>
+
+      <div class="card sum-toolbar">
+        <div class="sum-filter-row">
+          <span class="sum-filter-lbl">範圍：</span>
+          <div id="sumPeriodChips" class="sum-chips"></div>
+        </div>
+        <div class="sum-filter-row">
+          <span class="sum-filter-lbl">類別：</span>
+          <div id="sumCategoryChips" class="sum-chips"></div>
+        </div>
+      </div>
+
+      <div id="summaryContent" class="stack"></div>
+    </section>
+
     <section id="dashboardView" class="stack hidden">
       <div id="noExamView" class="card hidden" style="text-align:center;color:#64748b;font-size:14px;padding:36px 20px;">
         目前尚無該班級可查詢的考卷資料。
@@ -799,8 +1063,217 @@
     let preferredExamTitle = '';
     let activeReportTarget = null;
     let rosterByClass = {};
+    let currentView = 'summary'; // 'summary' | 'detail'
+    let summaryPeriod = 'ALL';
+    let summaryCategory = 'ALL';
+
+    function formatShortTime(iso) {
+      if (!iso) return '';
+      try {
+        return new Date(iso).toLocaleString('zh-TW', {
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', hour12: false
+        });
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function catClassName(cat) {
+      if (cat === '段考') return 'cat-exam';
+      if (cat === '小考') return 'cat-quiz';
+      if (cat === '訂正' || cat === '小考訂正') return 'cat-fix';
+      if (cat === '作業') return 'cat-hw';
+      return 'cat-etc';
+    }
+
+    function applyViewVisibility() {
+      const hasSummary = !!(currentData && currentData.summary && currentData.summary.found);
+      const hasExams = !!(currentData && (currentData.exams || []).length > 0);
+      const inSummary = currentView === 'summary';
+
+      $('summaryView').classList.toggle('hidden', !inSummary);
+      $('dashboardView').classList.toggle('hidden', inSummary);
+
+      $('backToSummaryBtn').classList.toggle('hidden', inSummary || !hasSummary);
+      const picker = document.querySelector('.exam-picker');
+      if (picker) picker.classList.toggle('hidden', inSummary);
+      $('examUpdated').classList.toggle('hidden', inSummary);
+
+      $('summaryBarTools').classList.toggle('hidden', !inSummary);
+      $('goDetailBtn').classList.toggle('hidden', !inSummary || !hasExams);
+    }
+
+    function openSummaryView() {
+      currentView = 'summary';
+      applyViewVisibility();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openExamDetail(examId) {
+      const exams = (currentData && currentData.exams) || [];
+      if (!exams.length) return;
+      currentView = 'detail';
+      applyViewVisibility();
+
+      const sel = $('examSelect');
+      if (examId && sel) {
+        const exIdx = exams.findIndex(ex => ex.examId === examId);
+        const target = exIdx >= 0 ? exams[exIdx] : null;
+        let optIdx = Array.from(sel.options).findIndex(o => o.value === examId);
+        if (optIdx < 0 && target) {
+          optIdx = Array.from(sel.options).findIndex(o =>
+            o.textContent.trim() === String(target.title || '').trim()
+          );
+        }
+        if (optIdx < 0 && exIdx >= 0 && exIdx < sel.options.length) {
+          optIdx = exIdx;
+        }
+        if (optIdx >= 0) {
+          sel.selectedIndex = optIdx;
+          sel.dispatchEvent(new Event('change'));
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSummary(summary, exams) {
+      const content = $('summaryContent');
+      const pWrap = $('sumPeriodChips');
+      const cWrap = $('sumCategoryChips');
+
+      if (!summary || !summary.found) {
+        $('sumTotalCnt').textContent = '0';
+        $('sumFileMeta').textContent = '尚未建立總表';
+        $('sumMissingCnt').textContent = '0';
+        $('sumMissingCnt').classList.remove('warn');
+        $('sumLinkedCnt').textContent = '0';
+        $('sumLinkedCnt').classList.remove('teal');
+        pWrap.innerHTML = '';
+        cWrap.innerHTML = '';
+        content.innerHTML = `
+          <div class="card sum-empty">
+            目前尚無該班級的學期成績總表。
+            ${exams && exams.length ? '<div style="margin-top:12px;"><button type="button" class="btn-to-detail" id="emptyGoDetail">查看考卷明細 →</button></div>' : ''}
+          </div>`;
+        const btn = $('emptyGoDetail');
+        if (btn) btn.onclick = () => openExamDetail('');
+        return;
+      }
+
+      const items = summary.items || [];
+      const periods = summary.periods || [];
+      const catOrder = ['段考', '小考', '訂正', '小考訂正', '作業'];
+      const rawCats = summary.categories || [];
+      const categories = [
+        ...catOrder.filter(c => rawCats.includes(c)),
+        ...rawCats.filter(c => !catOrder.includes(c))
+      ];
+
+      if (summaryPeriod !== 'ALL' && !periods.includes(summaryPeriod)) summaryPeriod = 'ALL';
+      if (summaryCategory !== 'ALL' && !categories.includes(summaryCategory)) summaryCategory = 'ALL';
+
+      pWrap.innerHTML = ['ALL', ...periods].map(p =>
+        `<button type="button" class="sum-chip ${summaryPeriod === p ? 'active' : ''}" data-period="${esc(p)}">${p === 'ALL' ? '全部' : esc(p)}</button>`
+      ).join('');
+      cWrap.innerHTML = ['ALL', ...categories].map(c =>
+        `<button type="button" class="sum-chip ${summaryCategory === c ? 'active' : ''}" data-cat="${esc(c)}">${c === 'ALL' ? '全部' : esc(c)}</button>`
+      ).join('');
+
+      pWrap.onclick = e => {
+        const b = e.target.closest('[data-period]');
+        if (!b) return;
+        summaryPeriod = b.dataset.period;
+        renderSummary(currentData.summary, currentData.exams || []);
+      };
+      cWrap.onclick = e => {
+        const b = e.target.closest('[data-cat]');
+        if (!b) return;
+        summaryCategory = b.dataset.cat;
+        renderSummary(currentData.summary, currentData.exams || []);
+      };
+
+      const filtered = items.filter(it =>
+        (summaryPeriod === 'ALL' || it.period === summaryPeriod) &&
+        (summaryCategory === 'ALL' || it.category === summaryCategory)
+      );
+
+      const missingCnt = filtered.filter(it => it.isMissing).length;
+      const linkedCnt = filtered.filter(it => !!it.linkedExamId).length;
+      $('sumTotalCnt').textContent = String(filtered.length);
+      const t = formatShortTime(summary.updatedAt);
+      $('sumFileMeta').textContent = t ? `更新於 ${t}` : (summary.fileName || '');
+      $('sumMissingCnt').textContent = String(missingCnt);
+      $('sumMissingCnt').classList.toggle('warn', missingCnt > 0);
+      $('sumLinkedCnt').textContent = String(linkedCnt);
+      $('sumLinkedCnt').classList.toggle('teal', linkedCnt > 0);
+
+      if (!filtered.length) {
+        content.innerHTML = '<div class="card sum-empty">此篩選條件下沒有符合的成績項目。</div>';
+        return;
+      }
+
+      const activePeriods = summaryPeriod === 'ALL' ? periods : [summaryPeriod];
+      const blocks = activePeriods.map(p => {
+        const rows = filtered.filter(it => it.period === p);
+        if (!rows.length) return '';
+        const trs = rows.map(it => {
+          const isNumeric = !it.isMissing && !isNaN(Number(it.value));
+          let scoreHtml = '';
+          if (it.isMissing) {
+            scoreHtml = `<span class="sum-val missing">${esc(it.value)}</span>`;
+          } else if (it.linkedExamId) {
+            scoreHtml = `<button type="button" class="sum-score-link" data-exam-id="${esc(it.linkedExamId)}" title="點擊查看逐題作答明細">${esc(it.value)} <span class="arrow">↗</span></button>`;
+          } else {
+            scoreHtml = `<span class="sum-val ${isNumeric ? '' : 'grade'}">${esc(it.value)}</span>`;
+          }
+
+          const actHtml = it.linkedExamId
+            ? `<button type="button" class="sum-act-btn" data-exam-id="${esc(it.linkedExamId)}">明細 ›</button>`
+            : `<span class="sum-no-link">—</span>`;
+
+          return `
+            <tr class="${it.isMissing ? 'is-missing' : ''}">
+              <td><span class="sum-cat ${catClassName(it.category)}">${esc(it.category)}</span></td>
+              <td>${esc(it.title)}</td>
+              <td class="col-score">${scoreHtml}</td>
+              <td class="col-act">${actHtml}</td>
+            </tr>`;
+        }).join('');
+
+        return `
+          <div class="card sum-group-card">
+            <div class="sum-group-hdr">
+              <h3>${esc(p)}範圍</h3>
+              <span class="sum-group-cnt">共 ${rows.length} 項</span>
+            </div>
+            <div class="sum-table-wrap">
+              <table class="sum-table">
+                <thead>
+                  <tr>
+                    <th style="width:84px;">類別</th>
+                    <th>項目</th>
+                    <th class="col-score" style="width:120px;">成績 / 等第</th>
+                    <th class="col-act" style="width:76px;">明細</th>
+                  </tr>
+                </thead>
+                <tbody>${trs}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }).join('');
+
+      content.innerHTML = blocks;
+      content.onclick = e => {
+        const btn = e.target.closest('[data-exam-id]');
+        if (!btn) return;
+        openExamDetail(btn.dataset.examId);
+      };
+    }
 
     const $ = id => document.getElementById(id);
+    $('backToSummaryBtn').onclick = openSummaryView;
+    $('goDetailBtn').onclick = () => openExamDetail('');
 
     function esc(str) {
       return String(str ?? '')
@@ -829,6 +1302,9 @@
       $('dashboardView').classList.add('hidden');
       $('adminBar').classList.add('hidden');
       $('subBar').classList.add('hidden');
+      $('summaryView').classList.add('hidden');
+      $('backToSummaryBtn').classList.add('hidden');
+      $('summaryBarTools').classList.add('hidden');
       $('userBar').classList.add('hidden');
       $('loadingView').classList.add('hidden');
       $('reportModal').classList.add('hidden');
@@ -909,8 +1385,17 @@
           $('adminStatus').textContent = ``;
         }
         renderExamList(data.exams || []);
+        renderSummary(data.summary, data.exams || []);
+        const hasSummary = !!(data.summary && data.summary.found);
+        const hasExams = (data.exams || []).length > 0;
+        if (!isSwitch) {
+          currentView = hasSummary ? 'summary' : (hasExams ? 'detail' : 'summary');
+        } else if (!hasSummary && currentView === 'summary' && hasExams) {
+          currentView = 'detail';
+        }
         $('subBar').classList.remove('hidden');
-        $('dashboardView').classList.remove('hidden');
+        applyViewVisibility();
+
       } catch (e) {
         $('loadingView').classList.add('hidden');
         if (isSwitch) {
