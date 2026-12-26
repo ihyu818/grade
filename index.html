@@ -793,6 +793,78 @@
       .sum-kpi-val { font-size: 20px; }
       .sum-table th, .sum-table td { padding: 8px 10px; font-size: 12px; }
     }
+    /* === 總表版面緊湊化 === */
+    /* 1. 縮小三張統計卡高度（標籤＋說明在左、數字在右） */
+    .sum-kpi {
+      padding: 9px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto;
+      align-items: center;
+      column-gap: 10px;
+      row-gap: 1px;
+    }
+    .sum-kpi-lbl { grid-column: 1; grid-row: 1; }
+    .sum-kpi-sub { grid-column: 1; grid-row: 2; }
+    .sum-kpi-val {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      font-size: 24px;
+      line-height: 1.05;
+    }
+
+    /* 2. 範圍與類別並列成一列 */
+    .sum-toolbar {
+      padding: 9px 14px;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .sum-filter-row { gap: 6px; }
+    .sum-filter-row + .sum-filter-row {
+      padding-left: 18px;
+      border-left: 1px solid #e2e8f0;
+    }
+    .sum-filter-lbl {
+      min-width: auto;
+      white-space: nowrap;
+    }
+
+    /* 3. 三個期別並列成 3 欄（單一期別時恢復全寬） */
+    #summaryContent {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+    #summaryContent.single-col {
+      grid-template-columns: 1fr;
+    }
+    .sum-group-hdr { padding: 10px 12px; }
+    .sum-table th,
+    .sum-table td { padding: 8px 10px; }
+    .sum-val { font-size: 14px; }
+    .sum-score-link { font-size: 14px; padding: 2px 9px; }
+
+    @media (max-width: 960px) {
+      #summaryContent { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .sum-kpi {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 8px 10px;
+      }
+      .sum-kpi-val { font-size: 20px; }
+      .sum-filter-row + .sum-filter-row {
+        padding-left: 0;
+        border-left: none;
+      }
+      #summaryContent { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1151,6 +1223,7 @@
         $('sumLinkedCnt').classList.remove('teal');
         pWrap.innerHTML = '';
         cWrap.innerHTML = '';
+        content.classList.add('single-col');
         content.innerHTML = `
           <div class="card sum-empty">
             目前尚無該班級的學期成績總表。
@@ -1209,12 +1282,13 @@
       $('sumLinkedCnt').classList.toggle('teal', linkedCnt > 0);
 
       if (!filtered.length) {
+        content.classList.add('single-col');
         content.innerHTML = '<div class="card sum-empty">此篩選條件下沒有符合的成績項目。</div>';
         return;
       }
 
       const activePeriods = summaryPeriod === 'ALL' ? periods : [summaryPeriod];
-      const blocks = activePeriods.map(p => {
+      const blockList = activePeriods.map(p => {
         const rows = filtered.filter(it => it.period === p);
         if (!rows.length) return '';
         const trs = rows.map(it => {
@@ -1228,16 +1302,11 @@
             scoreHtml = `<span class="sum-val ${isNumeric ? '' : 'grade'}">${esc(it.value)}</span>`;
           }
 
-          const actHtml = it.linkedExamId
-            ? `<button type="button" class="sum-act-btn" data-exam-id="${esc(it.linkedExamId)}">明細 ›</button>`
-            : `<span class="sum-no-link">—</span>`;
-
           return `
             <tr class="${it.isMissing ? 'is-missing' : ''}">
               <td><span class="sum-cat ${catClassName(it.category)}">${esc(it.category)}</span></td>
               <td>${esc(it.title)}</td>
               <td class="col-score">${scoreHtml}</td>
-              <td class="col-act">${actHtml}</td>
             </tr>`;
         }).join('');
 
@@ -1251,17 +1320,19 @@
               <table class="sum-table">
                 <thead>
                   <tr>
-                    <th style="width:84px;">類別</th>
+                    <th style="width:62px;">類別</th>
                     <th>項目</th>
-                    <th class="col-score" style="width:120px;">成績 / 等第</th>
-                    <th class="col-act" style="width:76px;">明細</th>
+                    <th class="col-score" style="width:94px;">成績 / 等第</th>
                   </tr>
                 </thead>
                 <tbody>${trs}</tbody>
               </table>
             </div>
           </div>`;
-      }).join('');
+      }).filter(Boolean);
+
+      content.classList.toggle('single-col', blockList.length <= 1);
+      content.innerHTML = blockList.join('');
 
       content.innerHTML = blocks;
       content.onclick = e => {
